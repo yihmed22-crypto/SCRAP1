@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="السكراب: سيرفر روبلوكس آمن لعصابة السكراب. انضم إلى سيرفر ديسكورد السكراب. Scrap Roblox gang Discord server.">
+<title>السكراب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cairo:wght@400;600;800;900&display=swap">
+<style>
+  /* Layout: one centered column. Night scrapyard illustration on top, welcome and join button below. */
+  :root {
+    --bg: #0a1020;
+    --bg-2: #101a31;
+    --brown: #7a4b2a;
+    --brown-deep: #3b2514;
+    --blue: #2f80ff;
+    --blue-soft: #8fbaff;
+    --text: #eaf1ff;
+    --muted: #9fb0cf;
+    --line: #22304f;
+    --font-ar: "Cairo", "Segoe UI", Tahoma, sans-serif;
+    --font-en: "Bebas Neue", "Cairo", Impact, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ar);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-block: 20px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  html[lang="en"] body { font-family: "Cairo", "Segoe UI", sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tag {
+    font-family: var(--font-en);
+    letter-spacing: .12em;
+    font-size: 22px;
+    color: var(--blue-soft);
+    direction: ltr;
+  }
+  .lang {
+    font: inherit; font-weight: 600; font-size: 14px;
+    color: var(--text);
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lang:hover { border-color: var(--blue); }
+  .lang:focus-visible, .join:focus-visible, .copy:focus-visible { outline: 3px solid var(--blue-soft); outline-offset: 3px; }
+
+  .art {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-2);
+  }
+  .art svg { display: block; width: 100%; height: auto; }
+
+  .hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .hero h1 {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 8vw, 4rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .hero h1 em { font-style: normal; color: var(--blue); }
+  .hero p { margin: 0; max-width: 46ch; color: var(--muted); font-size: 1.05rem; text-wrap: balance; }
+
+  .join {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 6px;
+    padding: 16px 40px;
+    font-weight: 800; font-size: 1.25rem;
+    color: #fff; text-decoration: none;
+    background: var(--blue);
+    border-radius: 8px;
+    border-bottom: 5px solid #1b57b8;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .join:hover { background: #4a92ff; transform: translateY(-2px); }
+  .join:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+  .linkrow {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+    color: var(--muted); font-size: .95rem;
+  }
+  .linkrow code {
+    direction: ltr; unicode-bidi: isolate;
+    background: var(--brown-deep); color: #e8c9a6;
+    padding: 4px 12px; border-radius: 6px; font-size: .95rem;
+  }
+  .copy {
+    font: inherit; font-size: .9rem; font-weight: 600;
+    color: var(--text); background: transparent;
+    border: 1px solid var(--brown);
+    padding: 4px 14px; border-radius: 6px; cursor: pointer;
+  }
+  .copy:hover { background: var(--brown-deep); }
+
+  .facts {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+    margin: 0; padding: 0; list-style: none;
+  }
+  .facts li {
+    min-width: 0;
+    padding: 16px 18px;
+    background: var(--brown-deep);
+    border: 1px solid var(--brown);
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .facts li span { display: block; color: #e8c9a6; font-weight: 400; font-size: .9rem; }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; }
+
+  @media (prefers-reduced-motion: reduce) { .join { transition: none; } }
+</style>
+
+
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="tag">/SCRAP</div>
+    <button class="lang" id="lang" type="button" aria-label="Change language">English</button>
+  </div>
+
+  <div class="art" role="img" aria-label="عصابة السكراب في ساحة خردة ليلًا" id="art">
+    <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#050a18"/>
+          <stop offset=".6" stop-color="#12285a"/>
+          <stop offset="1" stop-color="#2a4a8f"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#8fbaff" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#8fbaff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5a3820"/>
+          <stop offset="1" stop-color="#2a180c"/>
+        </linearGradient>
+        <g id="fig">
+          <path d="M-36 0 L-30 -108 Q0 -130 30 -108 L36 0 Z" fill="currentColor"/>
+          <circle cx="0" cy="-140" r="29" fill="currentColor"/>
+          <ellipse cx="0" cy="-138" rx="18" ry="19" fill="#070b16"/>
+          <path d="M-18 -136 Q0 -116 18 -136 L18 -124 Q0 -102 -18 -124 Z" fill="#2f80ff"/>
+          <circle cx="-7" cy="-144" r="2.6" fill="#dfeaff"/>
+          <circle cx="7" cy="-144" r="2.6" fill="#dfeaff"/>
+          <path d="M-31 -92 Q0 -70 31 -92 L31 -76 Q0 -54 -31 -76 Z" fill="#000" fill-opacity=".28"/>
+          <path d="M-8 -108 L-8 -36 M8 -108 L8 -36" stroke="#000" stroke-opacity=".22" stroke-width="2"/>
+        </g>
+      </defs>
+
+      <rect width="800" height="480" fill="url(#sky)"/>
+      <circle cx="640" cy="90" r="120" fill="url(#glow)"/>
+      <circle cx="640" cy="90" r="34" fill="#dfeaff"/>
+      <circle cx="652" cy="82" r="34" fill="#12285a" opacity=".0"/>
+      <g fill="#dfeaff" opacity=".8">
+        <circle cx="90" cy="60" r="1.6"/><circle cx="180" cy="110" r="1.2"/><circle cx="260" cy="45" r="1.8"/>
+        <circle cx="350" cy="90" r="1.2"/><circle cx="450" cy="40" r="1.6"/><circle cx="520" cy="120" r="1.2"/>
+        <circle cx="40" cy="150" r="1.2"/><circle cx="740" cy="170" r="1.6"/>
+      </g>
+
+      <!-- far scrap hills -->
+      <path d="M0 330 L70 290 L130 318 L210 270 L300 312 L380 284 L470 322 L560 280 L650 316 L720 288 L800 320 L800 480 L0 480 Z" fill="#1b2a52"/>
+      <!-- crane -->
+      <g stroke="#0c1530" stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M110 330 L110 150 L330 150"/>
+        <path d="M110 150 L60 190"/>
+        <path d="M290 150 L290 215"/>
+      </g>
+      <rect x="276" y="212" width="28" height="14" fill="#0c1530"/>
+      <path d="M110 330 L90 330 L90 350 L140 350 L140 330 Z" fill="#0c1530"/>
+
+      <!-- stacked wrecks left -->
+      <g>
+        <rect x="20" y="322" width="150" height="40" rx="6" fill="#4b2f1b"/>
+        <rect x="40" y="304" width="86" height="22" rx="5" fill="#5b3a22"/>
+        <rect x="8" y="362" width="170" height="44" rx="6" fill="#2d4a8c"/>
+        <rect x="30" y="344" width="92" height="22" rx="5" fill="#3a5ca3"/>
+        <circle cx="48" cy="406" r="14" fill="#0a0e1a"/><circle cx="142" cy="406" r="14" fill="#0a0e1a"/>
+      </g>
+      <!-- stacked wrecks right -->
+      <g>
+        <rect x="640" y="316" width="150" height="42" rx="6" fill="#2d4a8c"/>
+        <rect x="662" y="298" width="86" height="22" rx="5" fill="#3a5ca3"/>
+        <rect x="628" y="358" width="170" height="46" rx="6" fill="#4b2f1b"/>
+        <rect x="652" y="340" width="92" height="22" rx="5" fill="#5b3a22"/>
+        <circle cx="660" cy="404" r="14" fill="#0a0e1a"/><circle cx="764" cy="404" r="14" fill="#0a0e1a"/>
+      </g>
+      <!-- barrels and gears -->
+      <g>
+        <rect x="190" y="372" width="34" height="46" rx="4" fill="#7a4b2a"/>
+        <rect x="190" y="384" width="34" height="5" fill="#3b2514"/><rect x="190" y="401" width="34" height="5" fill="#3b2514"/>
+        <rect x="580" y="372" width="34" height="46" rx="4" fill="#2f80ff"/>
+        <rect x="580" y="384" width="34" height="5" fill="#1b4fa6"/><rect x="580" y="401" width="34" height="5" fill="#1b4fa6"/>
+        <g transform="translate(560 350)" fill="#6b7a99">
+          <circle r="16"/><circle r="6" fill="#0a0e1a"/>
+          <g id="teeth"><rect x="-3" y="-23" width="6" height="9"/><rect x="-3" y="14" width="6" height="9"/><rect x="-23" y="-3" width="9" height="6"/><rect x="14" y="-3" width="9" height="6"/></g>
+          <use href="#teeth" transform="rotate(45)"/>
+        </g>
+      </g>
+
+      <!-- ground -->
+      <rect y="418" width="800" height="62" fill="url(#ground)"/>
+      <rect y="418" width="800" height="4" fill="#8a5a34"/>
+
+      <!-- the gang -->
+      <g transform="translate(150 436) scale(.78)" style="color:#2d4a8c"><use href="#fig"/></g>
+      <g transform="translate(655 436) scale(.78)" style="color:#6a4126"><use href="#fig"/></g>
+      <g transform="translate(275 440) scale(.95)" style="color:#6a4126"><use href="#fig"/></g>
+      <g transform="translate(525 440) scale(.95)" style="color:#2d4a8c"><use href="#fig"/></g>
+      <g transform="translate(400 448) scale(1.18)" style="color:#1d3a78">
+        <use href="#fig"/>
+        <circle cx="0" cy="-66" r="13" fill="#7a4b2a"/>
+        <text x="0" y="-61" text-anchor="middle" font-family="Bebas Neue, Impact, sans-serif" font-size="17" fill="#e8c9a6">S</text>
+      </g>
+    </svg>
+  </div>
+
+  <section class="hero">
+    <h1 id="title"><em>السكراب</em> ترحب بكم</h1>
+    <p id="lead">سيرفر روبلوكس آمن لعصابة السكراب. ادخل الديسكورد وانضم لنا.</p>
+    <a class="join" id="join" href="https://discord.gg/g-1" target="_blank" rel="noopener">انضم إلى السيرفر</a>
+    <div class="linkrow">
+      <span id="linklabel">رابط الدعوة:</span>
+      <code id="linktext">discord.gg/g-1</code>
+      <button class="copy" id="copy" type="button">نسخ</button>
+    </div>
+  </section>
+
+  <ul class="facts">
+    <li id="f1">عصابة السكراب<span id="f1s">هوية واحدة وقوية</span></li>
+    <li id="f2">سيرفر روبلوكس<span id="f2s">مجتمع لاعبين</span></li>
+    <li id="f3">سيرفر آمن<span id="f3s">إدارة تراقب وتنظم</span></li>
+  </ul>
+
+  <footer id="foot">السكراب /scrap</footer>
+</div>
+
+<script>
+  var T = {
+    ar: {
+      dir: "rtl", btn: "English",
+      title: "<em>السكراب</em> ترحب بكم",
+      lead: "سيرفر روبلوكس آمن لعصابة السكراب. ادخل الديسكورد وانضم لنا.",
+      join: "انضم إلى السيرفر", linklabel: "رابط الدعوة:", copy: "نسخ", copied: "تم النسخ",
+      f1: "عصابة السكراب", f1s: "هوية واحدة وقوية",
+      f2: "سيرفر روبلوكس", f2s: "مجتمع لاعبين",
+      f3: "سيرفر آمن", f3s: "إدارة تراقب وتنظم",
+      foot: "السكراب /scrap", art: "عصابة السكراب في ساحة خردة ليلًا", doc: "السكراب"
+    },
+    en: {
+      dir: "ltr", btn: "العربية",
+      title: "<em>Scrap</em> welcomes you",
+      lead: "A safe Roblox server for the Scrap gang. Jump into Discord and join us.",
+      join: "Join the server", linklabel: "Invite link:", copy: "Copy", copied: "Copied",
+      f1: "The Scrap gang", f1s: "One strong identity",
+      f2: "Roblox server", f2s: "A community of players",
+      f3: "Safe server", f3s: "Staff keep it organized",
+      foot: "Scrap /scrap", art: "The Scrap gang in a scrapyard at night", doc: "Scrap"
+    }
+  };
+  var lang = "ar";
+  try { var saved = localStorage.getItem("scrap-lang"); if (saved === "en" || saved === "ar") lang = saved; } catch (e) {}
+
+  function $(id) { return document.getElementById(id); }
+  function apply() {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t.dir;
+    $("lang").textContent = t.btn;
+    $("title").innerHTML = t.title;
+    $("lead").textContent = t.lead;
+    $("join").textContent = t.join;
+    $("linklabel").textContent = t.linklabel;
+    $("copy").textContent = t.copy;
+    ["f1", "f2", "f3"].forEach(function (k) {
+      var li = $(k);
+      li.firstChild.nodeValue = t[k];
+      $(k + "s").textContent = t[k + "s"];
+    });
+    $("foot").textContent = t.foot;
+    $("art").setAttribute("aria-label", t.art);
+    document.title = t.doc;
+  }
+  $("lang").addEventListener("click", function () {
+    lang = lang === "ar" ? "en" : "ar";
+    try { localStorage.setItem("scrap-lang", lang); } catch (e) {}
+    apply();
+  });
+  $("copy").addEventListener("click", function () {
+    var btn = this, text = "https://discord.gg/g-1";
+    function done() {
+      btn.textContent = T[lang].copied;
+      setTimeout(function () { btn.textContent = T[lang].copy; }, 1500);
+    }
+    function fallback() {
+      var r = document.createRange();
+      r.selectNodeContents($("linktext"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+  apply();
+</script>
+
+</body>
+</html>
